@@ -6,6 +6,7 @@ public class CameraController : MonoBehaviour
     [SerializeField] private InputAction cameraRotationAction;
     [SerializeField] private InputAction zoomAction;
     [SerializeField] private GameObject cameraPivotObject;
+    [SerializeField] private GameObject cameraTargetObject;
     [SerializeField] private Camera mainCameraObject;
     [SerializeField] float cameraSensitivity = 0.5f;
 
@@ -15,15 +16,20 @@ public class CameraController : MonoBehaviour
     private float yRotation = 0f;
     private float fovAmount = 60f;
 
+    private void Awake()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    private void Start()
+    {
+        transform.position = cameraTargetObject.transform.position;
+    }
+
     private void OnEnable()
     {
         cameraRotationAction.Enable();
         zoomAction.Enable();
-    }
-
-    private void Awake()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void Update()
@@ -31,6 +37,8 @@ public class CameraController : MonoBehaviour
         GetInputs();
         RotateCameraPivot();
         ZoomMainCamera();
+
+        transform.position = cameraTargetObject.transform.position;
     }
 
     private void GetInputs()
